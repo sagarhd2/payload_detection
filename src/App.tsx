@@ -9,6 +9,7 @@ import { CyberAiChatbot } from './components/CyberAiChatbot';
 import { PortScanner } from './components/PortScanner';
 import { PresentationDeck } from './components/PresentationDeck';
 import { StartingLandingPage } from './components/StartingLandingPage';
+import { ProjectMyInfoView } from './components/ProjectMyInfoView';
 import { Bot, Sparkles } from 'lucide-react';
 import { AgentStatus, TrainingRun, ThreatFeedItem, IncidentLog } from './types';
 
@@ -65,6 +66,7 @@ export default function App() {
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
   const [isPortScannerOpen, setIsPortScannerOpen] = useState<boolean>(false);
   const [isPresentationOpen, setIsPresentationOpen] = useState<boolean>(false);
+  const [isMyInfoOpen, setIsMyInfoOpen] = useState<boolean>(false);
   const [hasStarted, setHasStarted] = useState<boolean>(false);
 
   const refreshAllData = async () => {
@@ -123,7 +125,40 @@ export default function App() {
     setSandboxPayload(payload);
     setActiveTab('sandbox');
     setHasStarted(true);
+    setIsMyInfoOpen(false);
   };
+
+  if (isMyInfoOpen) {
+    return (
+      <>
+        <ProjectMyInfoView
+          onBackToHome={() => setIsMyInfoOpen(false)}
+          onLaunchApp={() => {
+            setIsMyInfoOpen(false);
+            setHasStarted(true);
+          }}
+          onOpenPortScanner={() => setIsPortScannerOpen(true)}
+          onOpenChat={() => setIsChatOpen(true)}
+        />
+
+        {/* Nmap-Style Network Port Scanner Modal */}
+        <PortScanner
+          isOpen={isPortScannerOpen}
+          onClose={() => setIsPortScannerOpen(false)}
+        />
+
+        {/* AI Security Analyst Chatbot Modal */}
+        <CyberAiChatbot
+          isOpen={isChatOpen}
+          onClose={() => setIsChatOpen(false)}
+          contextHint={{
+            activeTab: 'my_info',
+            currentWorkbenchPayload: sandboxPayload || undefined,
+          }}
+        />
+      </>
+    );
+  }
 
   if (!hasStarted) {
     return (
@@ -137,6 +172,7 @@ export default function App() {
           onOpenPortScanner={() => setIsPortScannerOpen(true)}
           onOpenChat={() => setIsChatOpen(true)}
           onOpenPresentation={() => setIsPresentationOpen(true)}
+          onOpenMyInfo={() => setIsMyInfoOpen(true)}
         />
 
         {/* Project PPT Presentation Modal */}
@@ -174,7 +210,10 @@ export default function App() {
         onOpenChat={() => setIsChatOpen(true)}
         onOpenPortScanner={() => setIsPortScannerOpen(true)}
         onOpenPresentation={() => setIsPresentationOpen(true)}
-        onBackToLanding={() => setHasStarted(false)}
+        onBackToLanding={() => {
+          setHasStarted(false);
+          setIsMyInfoOpen(false);
+        }}
       />
 
       {/* Floating Gemini AI Chat Action Button */}
