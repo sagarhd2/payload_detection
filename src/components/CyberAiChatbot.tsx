@@ -89,17 +89,17 @@ const ROLE_CONFIGS: Record<
   red_team: {
     name: 'Red Team',
     title: 'Offensive Security & Exploit Analyst',
-    icon: <Swords className="w-3.5 h-3.5 text-cyan-300" />,
+    icon: <Swords className="w-3.5 h-3.5 text-[#C4B5FD]" />,
   },
   blue_team: {
     name: 'Blue Team',
     title: 'Defensive Architect & Remediation',
-    icon: <Shield className="w-3.5 h-3.5 text-emerald-400" />,
+    icon: <Shield className="w-3.5 h-3.5 text-[#34D399]" />,
   },
   fast_auditor: {
     name: 'Rapid Auditor',
     title: 'High-Speed SQL Syntax Classifier',
-    icon: <Zap className="w-3.5 h-3.5 text-amber-300" />,
+    icon: <Zap className="w-3.5 h-3.5 text-[#FBBF24]" />,
   },
 };
 
@@ -164,14 +164,14 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={`code-${keyIdx++}`}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-[#020817] border border-cyan-800/70 text-cyan-300 font-mono text-[11px] sm:text-xs"
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-[#100E1C] border border-[rgba(168,85,247,0.3)] text-[#C4B5FD] font-mono text-[11px] sm:text-xs"
         >
           {token.slice(1, -1)}
         </code>
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
-        <strong key={`bold-${keyIdx++}`} className="font-bold text-white">
+        <strong key={`bold-${keyIdx++}`} className="font-bold text-[#F5F3FF]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -200,21 +200,21 @@ const CodeBlockCard: React.FC<CodeBlockProps> = ({ language, code }) => {
   };
 
   return (
-    <div className="my-2.5 rounded-xl overflow-hidden border border-cyan-800/80 bg-[#020612] shadow-inner">
-      <div className="flex items-center justify-between px-3 py-1.5 bg-[#06132b] border-b border-cyan-900/70 text-[10px] font-mono">
-        <span className="flex items-center gap-1.5 text-cyan-300 uppercase tracking-wider font-bold">
-          <Terminal className="w-3 h-3 text-cyan-400" />
+    <div className="my-2.5 rounded-xl overflow-hidden border border-[rgba(168,85,247,0.3)] bg-[#100E1C] shadow-inner">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-[#211B35] border-b border-[rgba(168,85,247,0.2)] text-[10px] font-mono">
+        <span className="flex items-center gap-1.5 text-[#C4B5FD] uppercase tracking-wider font-bold">
+          <Terminal className="w-3 h-3 text-[#A855F7]" />
           <span>{language || 'code'}</span>
         </span>
         <button
           type="button"
           onClick={handleCopyCode}
-          className="flex items-center gap-1 text-slate-300 hover:text-cyan-200 transition-colors cursor-pointer"
+          className="flex items-center gap-1 text-[#AAA3BD] hover:text-[#C4B5FD] transition-colors cursor-pointer"
         >
           {copied ? (
             <>
-              <Check className="w-3 h-3 text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check className="w-3 h-3 text-[#34D399]" />
+              <span className="text-[#34D399]">Copied</span>
             </>
           ) : (
             <>
@@ -224,7 +224,7 @@ const CodeBlockCard: React.FC<CodeBlockProps> = ({ language, code }) => {
           )}
         </button>
       </div>
-      <pre className="p-3 overflow-x-auto text-[11px] sm:text-xs font-mono text-cyan-100 leading-relaxed">
+      <pre className="p-3 overflow-x-auto text-[11px] sm:text-xs font-mono text-[#C4B5FD] leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -253,7 +253,7 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
   }
 
   return (
-    <div className="space-y-1.5 font-sans text-slate-200 leading-relaxed">
+    <div className="space-y-1.5 font-sans text-[#AAA3BD] leading-relaxed">
       {segments.map((seg, segIdx) => {
         if (seg.type === 'code') {
           return (
@@ -277,7 +277,7 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <h3
                     key={lineIdx}
-                    className="font-mono text-cyan-300 font-bold text-sm sm:text-base pt-1.5 pb-0.5"
+                    className="font-mono text-[#C4B5FD] font-bold text-sm sm:text-base pt-1.5 pb-0.5"
                   >
                     {renderInlineFormatting(line.slice(4))}
                   </h3>
@@ -287,7 +287,7 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <h2
                     key={lineIdx}
-                    className="font-mono text-cyan-200 font-extrabold text-sm sm:text-base pt-2 pb-0.5 border-b border-cyan-900/60"
+                    className="font-mono text-[#F5F3FF] font-extrabold text-sm sm:text-base pt-2 pb-0.5 border-b border-[rgba(168,85,247,0.2)]"
                   >
                     {renderInlineFormatting(line.slice(3))}
                   </h2>
@@ -297,7 +297,7 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <h1
                     key={lineIdx}
-                    className="font-mono text-white font-extrabold text-base pt-2 pb-1"
+                    className="font-mono text-[#F5F3FF] font-extrabold text-base pt-2 pb-1"
                   >
                     {renderInlineFormatting(line.slice(2))}
                   </h1>
@@ -307,7 +307,7 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
                 return (
                   <blockquote
                     key={lineIdx}
-                    className="border-l-2 border-cyan-500 pl-3 py-0.5 my-1 text-cyan-100/90 bg-cyan-950/30 rounded-r"
+                    className="border-l-2 border-[#A855F7] pl-3 py-0.5 my-1 text-[#F5F3FF]/90 bg-[#211B35]/40 rounded-r"
                   >
                     {renderInlineFormatting(line.slice(2))}
                   </blockquote>
@@ -317,8 +317,8 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
               if (bulletMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 pl-2">
-                    <span className="text-cyan-400 font-bold mt-0.5">•</span>
-                    <div className="flex-1 text-slate-200">
+                    <span className="text-[#A855F7] font-bold mt-0.5">•</span>
+                    <div className="flex-1 text-[#AAA3BD]">
                       {renderInlineFormatting(bulletMatch[1])}
                     </div>
                   </div>
@@ -328,10 +328,10 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
               if (numMatch) {
                 return (
                   <div key={lineIdx} className="flex items-start gap-2 pl-2">
-                    <span className="text-cyan-400 font-mono font-bold text-xs mt-0.5 shrink-0">
+                    <span className="text-[#A855F7] font-mono font-bold text-xs mt-0.5 shrink-0">
                       {numMatch[1]}
                     </span>
-                    <div className="flex-1 text-slate-200">
+                    <div className="flex-1 text-[#AAA3BD]">
                       {renderInlineFormatting(numMatch[2])}
                     </div>
                   </div>
@@ -339,7 +339,7 @@ const MarkdownMessageContent: React.FC<{ content: string }> = ({ content }) => {
               }
 
               return (
-                <p key={lineIdx} className="text-slate-200 break-words">
+                <p key={lineIdx} className="text-[#AAA3BD] break-words">
                   {renderInlineFormatting(line)}
                 </p>
               );
@@ -586,23 +586,23 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 font-mono">
-      <div className="w-full max-w-4xl bg-[#030a1c] border-2 border-cyan-500/80 rounded-2xl shadow-2xl shadow-cyan-950/90 flex flex-col h-[760px] max-h-[92vh] overflow-hidden cyan-border-glow">
+      <div className="w-full max-w-4xl bg-[#171426] border-2 border-[rgba(168,85,247,0.7)] rounded-2xl shadow-2xl flex flex-col h-[760px] max-h-[92vh] overflow-hidden violet-border-glow">
         {/* Header Bar */}
-        <div className="px-5 py-3.5 border-b border-cyan-900/80 bg-[#05112c] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[rgba(168,85,247,0.2)] bg-[#211B35] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-600 via-blue-600 to-indigo-950 border border-cyan-400/80 flex items-center justify-center text-cyan-100 shadow-md shadow-cyan-950">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#A855F7] via-[#7C3AED] to-[#100E1C] border border-[rgba(168,85,247,0.8)] flex items-center justify-center text-white shadow-md">
               <Bot className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-extrabold text-sm sm:text-base text-white tracking-wider">
+                <span className="font-extrabold text-sm sm:text-base text-[#F5F3FF] tracking-wider">
                   AEGIS-SQL SENTINEL AI
                 </span>
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase border ${
                     chatStatus === null || chatStatus.configured
-                      ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700'
-                      : 'bg-rose-950/80 text-rose-300 border-rose-700'
+                      ? 'bg-[#34D399]/10 text-[#34D399] border-[#34D399]/40'
+                      : 'bg-[#FB7185]/10 text-[#FB7185] border-[#FB7185]/40'
                   }`}
                 >
                   {chatStatus === null
@@ -612,8 +612,8 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                     : 'Key Missing'}
                 </span>
               </div>
-              <p className="text-[11px] text-cyan-300/70 flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-cyan-400" />
+              <p className="text-[11px] text-[#AAA3BD] flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-[#A855F7]" />
                 <span>Multi-Turn Gemini API • Grounded in Live Project Modules</span>
               </p>
             </div>
@@ -623,7 +623,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
             <button
               type="button"
               onClick={handleClear}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#081735] hover:bg-cyan-950 text-slate-300 hover:text-cyan-200 border border-cyan-900 text-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#100E1C] hover:bg-[#211B35] text-[#AAA3BD] hover:text-[#C4B5FD] border border-[rgba(168,85,247,0.3)] text-xs transition-colors cursor-pointer"
               title="Clear & Reset Conversation History"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -632,7 +632,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-cyan-950 border border-transparent hover:border-cyan-800 transition-colors cursor-pointer"
+              className="text-[#AAA3BD] hover:text-[#F5F3FF] p-1.5 rounded-lg hover:bg-[#211B35] border border-transparent hover:border-[rgba(168,85,247,0.3)] transition-colors cursor-pointer"
               title="Close Security AI"
             >
               <X className="w-5 h-5" />
@@ -641,11 +641,11 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
         </div>
 
         {/* Tactical Control Bar: Model, Role, and Live Module Grounding Telemetry */}
-        <div className="px-4 py-2.5 bg-[#040e24] border-b border-cyan-950 space-y-2 text-xs">
+        <div className="px-4 py-2.5 bg-[#100E1C] border-b border-[rgba(168,85,247,0.2)] space-y-2 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Persona / Role Selector */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider mr-1">
+              <span className="text-[#AAA3BD] text-[11px] font-bold uppercase tracking-wider mr-1">
                 Role:
               </span>
               {(Object.keys(ROLE_CONFIGS) as ChatRole[]).map((r) => {
@@ -657,8 +657,8 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                     onClick={() => setSelectedRole(r)}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all cursor-pointer ${
                       active
-                        ? 'bg-cyan-500/25 text-cyan-100 border border-cyan-400 shadow-sm shadow-cyan-900/50'
-                        : 'bg-[#061432] text-slate-400 hover:text-cyan-200 hover:bg-cyan-950/60 border border-cyan-950'
+                        ? 'bg-[#211B35] text-[#C4B5FD] border border-[#A855F7] shadow-sm'
+                        : 'bg-[#171426] text-[#AAA3BD] hover:text-[#F5F3FF] border border-[rgba(168,85,247,0.2)]'
                     }`}
                   >
                     {ROLE_CONFIGS[r].icon}
@@ -670,8 +670,8 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
 
             {/* Model Engine Selector */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider mr-1 flex items-center gap-1">
-                <Cpu className="w-3 h-3 text-cyan-400" />
+              <span className="text-[#AAA3BD] text-[11px] font-bold uppercase tracking-wider mr-1 flex items-center gap-1">
+                <Cpu className="w-3 h-3 text-[#A855F7]" />
                 Model:
               </span>
               {(Object.keys(MODEL_CONFIGS) as GeminiModel[]).map((m) => {
@@ -684,8 +684,8 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                     title={MODEL_CONFIGS[m].description}
                     className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition-all cursor-pointer ${
                       active
-                        ? 'bg-cyan-600 text-white border border-cyan-300 shadow-sm shadow-cyan-900/60'
-                        : 'bg-[#061432] text-slate-400 hover:text-cyan-200 hover:bg-cyan-950/60 border border-cyan-950'
+                        ? 'bg-[#A855F7] text-white border border-[#C4B5FD] shadow-sm'
+                        : 'bg-[#171426] text-[#AAA3BD] hover:text-[#F5F3FF] border border-[rgba(168,85,247,0.2)]'
                     }`}
                   >
                     {MODEL_CONFIGS[m].label.replace('Gemini ', '')}
@@ -697,24 +697,24 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
 
           {/* Connected Live Modules Telemetry Strip */}
           {chatStatus && (
-            <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-cyan-950/80 text-[10px] text-slate-400">
-              <span className="text-cyan-400/80 font-bold uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[rgba(168,85,247,0.15)] text-[10px] text-[#AAA3BD]">
+              <span className="text-[#A855F7] font-bold uppercase tracking-wider">
                 Connected Modules:
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#071533] border border-cyan-900/60 text-cyan-200">
-                <ShieldAlert className="w-3 h-3 text-rose-400" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#171426] border border-[rgba(168,85,247,0.2)] text-[#C4B5FD]">
+                <ShieldAlert className="w-3 h-3 text-[#FB7185]" />
                 {chatStatus.contextStats.incidentsCount} Incidents
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#071533] border border-cyan-900/60 text-cyan-200">
-                <Database className="w-3 h-3 text-cyan-400" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#171426] border border-[rgba(168,85,247,0.2)] text-[#C4B5FD]">
+                <Database className="w-3 h-3 text-[#A855F7]" />
                 {chatStatus.contextStats.activeRulesCount} SQLi Rules
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#071533] border border-cyan-900/60 text-cyan-200">
-                <Activity className="w-3 h-3 text-emerald-400" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#171426] border border-[rgba(168,85,247,0.2)] text-[#C4B5FD]">
+                <Activity className="w-3 h-3 text-[#34D399]" />
                 {chatStatus.contextStats.threatFeedsCount} Threat Intel
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#071533] border border-cyan-900/60 text-cyan-200">
-                <Radar className="w-3 h-3 text-amber-300" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#171426] border border-[rgba(168,85,247,0.2)] text-[#C4B5FD]">
+                <Radar className="w-3 h-3 text-[#FBBF24]" />
                 {chatStatus.contextStats.portScansCount} Port Scans
               </span>
             </div>
@@ -722,7 +722,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
         </div>
 
         {/* Scrollable Messages Thread */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-gradient-to-b from-[#030919] to-[#020612]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#090811]">
           {messages.map((m) => {
             const isUser = m.role === 'user';
             return (
@@ -731,20 +731,20 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                 className={`flex items-start gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-8 h-8 rounded-xl bg-cyan-950/90 border border-cyan-700/80 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5 shadow-sm shadow-cyan-950">
-                    <Bot className="w-4 h-4 text-cyan-400" />
+                  <div className="w-8 h-8 rounded-xl bg-[#211B35] border border-[rgba(168,85,247,0.4)] flex items-center justify-center text-[#C4B5FD] shrink-0 mt-0.5 shadow-sm">
+                    <Bot className="w-4 h-4 text-[#A855F7]" />
                   </div>
                 )}
 
                 <div
                   className={`max-w-[88%] sm:max-w-[82%] rounded-2xl px-4 py-3.5 text-xs sm:text-[13px] shadow-lg ${
                     isUser
-                      ? 'bg-gradient-to-r from-cyan-700/40 to-blue-700/40 text-cyan-50 border border-cyan-500/80 rounded-tr-none shadow-cyan-950/40'
-                      : 'bg-[#071533] text-slate-200 border border-cyan-900/80 rounded-tl-none shadow-black/60'
+                      ? 'bg-gradient-to-r from-[#A855F7] to-[#7C3AED] text-white border border-[#A855F7] rounded-tr-none'
+                      : 'bg-[#171426] text-[#F5F3FF] border border-[rgba(168,85,247,0.3)] rounded-tl-none shadow-black/60'
                   }`}
                 >
                   {isUser ? (
-                    <div className="whitespace-pre-wrap font-sans text-cyan-50 break-words">
+                    <div className="whitespace-pre-wrap font-sans text-white break-words">
                       {m.content}
                     </div>
                   ) : (
@@ -752,10 +752,10 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                   )}
 
                   {/* Message Meta & Copy Action */}
-                  <div className="text-[10px] text-cyan-400/60 mt-2.5 pt-2 border-t border-cyan-950/70 flex items-center justify-between gap-3 font-mono">
+                  <div className="text-[10px] text-[#77718B] mt-2.5 pt-2 border-t border-[rgba(168,85,247,0.2)] flex items-center justify-between gap-3 font-mono">
                     <span className="flex items-center gap-1.5">
                       {m.modelUsed && (
-                        <span className="px-1.5 py-0.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-300">
+                        <span className="px-1.5 py-0.5 rounded bg-[#100E1C] border border-[rgba(168,85,247,0.2)] text-[#C4B5FD]">
                           {m.modelUsed}
                         </span>
                       )}
@@ -765,13 +765,13 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                     <button
                       type="button"
                       onClick={() => handleCopy(m.content, m.id)}
-                      className="text-cyan-400/70 hover:text-cyan-200 flex items-center gap-1 cursor-pointer transition-colors"
+                      className="text-[#AAA3BD] hover:text-[#F5F3FF] flex items-center gap-1 cursor-pointer transition-colors"
                       title="Copy full message"
                     >
                       {copiedId === m.id ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-400" />
-                          <span className="text-emerald-400">Copied</span>
+                          <Check className="w-3 h-3 text-[#34D399]" />
+                          <span className="text-[#34D399]">Copied</span>
                         </>
                       ) : (
                         <>
@@ -784,8 +784,8 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                 </div>
 
                 {isUser && (
-                  <div className="w-8 h-8 rounded-xl bg-[#0c2452] border border-cyan-600/80 flex items-center justify-center text-cyan-200 shrink-0 mt-0.5 shadow-sm shadow-cyan-950">
-                    <User className="w-4 h-4 text-cyan-300" />
+                  <div className="w-8 h-8 rounded-xl bg-[#211B35] border border-[rgba(168,85,247,0.4)] flex items-center justify-center text-[#C4B5FD] shrink-0 mt-0.5 shadow-sm">
+                    <User className="w-4 h-4 text-[#A855F7]" />
                   </div>
                 )}
               </div>
@@ -794,14 +794,14 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
 
           {isLoading && (
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-cyan-950/90 border border-cyan-700/80 flex items-center justify-center text-cyan-300 shrink-0">
-                <RefreshCw className="w-4 h-4 text-cyan-400 animate-spin" />
+              <div className="w-8 h-8 rounded-xl bg-[#211B35] border border-[rgba(168,85,247,0.4)] flex items-center justify-center text-[#C4B5FD] shrink-0">
+                <RefreshCw className="w-4 h-4 text-[#A855F7] animate-spin" />
               </div>
-              <div className="bg-[#071533] border border-cyan-900 rounded-2xl px-4 py-3 text-xs text-cyan-300 flex items-center gap-2.5">
+              <div className="bg-[#171426] border border-[rgba(168,85,247,0.3)] rounded-2xl px-4 py-3 text-xs text-[#C4B5FD] flex items-center gap-2.5">
                 <span className="flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:-0.2s]"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:-0.1s]"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-bounce [animation-delay:-0.2s]"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-bounce [animation-delay:-0.1s]"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-bounce"></span>
                 </span>
                 <span>
                   Analyzing with {MODEL_CONFIGS[selectedModel].label} &amp; live telemetry...
@@ -813,13 +813,13 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Real Error Banner with Retry (never fakes an AI response) */}
+        {/* Real Error Banner with Retry */}
         {errorState && (
-          <div className="px-4 py-2.5 bg-rose-950/75 border-t border-rose-500/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-start gap-2 text-rose-200 flex-1 min-w-[200px]">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <div className="px-4 py-2.5 bg-[#FB7185]/20 border-t border-[#FB7185]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-start gap-2 text-[#FB7185] flex-1 min-w-[200px]">
+              <AlertTriangle className="w-4 h-4 text-[#FB7185] shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold text-rose-300 uppercase mr-1.5">
+                <span className="font-bold text-[#FB7185] uppercase mr-1.5">
                   [{errorState.code || 'AI_ERROR'}]
                 </span>
                 <span>{errorState.message}</span>
@@ -830,7 +830,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
                 type="button"
                 onClick={handleRetry}
                 disabled={isLoading}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition-colors cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FB7185] hover:bg-[#e05a70] text-[#090811] font-bold text-[11px] transition-colors cursor-pointer disabled:opacity-50"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Retry</span>
@@ -838,7 +838,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
               <button
                 type="button"
                 onClick={() => setErrorState(null)}
-                className="p-1 text-rose-300 hover:text-white cursor-pointer"
+                className="p-1 text-[#FB7185] hover:text-white cursor-pointer"
                 title="Dismiss error"
               >
                 <X className="w-3.5 h-3.5" />
@@ -848,8 +848,8 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
         )}
 
         {/* Suggested Security Prompts */}
-        <div className="px-4 py-2 bg-[#030919] border-t border-cyan-950/90 overflow-x-auto flex items-center gap-2">
-          <span className="text-[10px] text-cyan-400/80 font-bold shrink-0 uppercase tracking-wider">
+        <div className="px-4 py-2 bg-[#100E1C] border-t border-[rgba(168,85,247,0.2)] overflow-x-auto flex items-center gap-2">
+          <span className="text-[10px] text-[#AAA3BD] font-bold shrink-0 uppercase tracking-wider">
             Suggested:
           </span>
           {ROLE_SUGGESTIONS[selectedRole].map((p, idx) => (
@@ -858,7 +858,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
               type="button"
               onClick={() => handleSend(p)}
               disabled={isLoading}
-              className="px-2.5 py-1 rounded-lg bg-[#07173a] hover:bg-cyan-950 border border-cyan-900 text-slate-300 hover:text-cyan-200 text-[11px] whitespace-nowrap transition-colors cursor-pointer disabled:opacity-50"
+              className="px-2.5 py-1 rounded-lg bg-[#171426] hover:bg-[#211B35] border border-[rgba(168,85,247,0.3)] text-[#AAA3BD] hover:text-[#C4B5FD] text-[11px] whitespace-nowrap transition-colors cursor-pointer disabled:opacity-50"
             >
               {p}
             </button>
@@ -866,7 +866,7 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
         </div>
 
         {/* Multiline Chat Input Box */}
-        <div className="p-3 sm:p-4 bg-[#040e24] border-t border-cyan-900/80">
+        <div className="p-3 sm:p-4 bg-[#211B35] border-t border-[rgba(168,85,247,0.3)]">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -881,22 +881,22 @@ export const CyberAiChatbot: React.FC<CyberAiChatbotProps> = ({
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={`Ask ${ROLE_CONFIGS[selectedRole].name} about SQLi attacks, logs, port scans, or prepared statements...`}
-              className="flex-1 resize-none bg-[#020713] border border-cyan-800/80 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-cyan-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-400 font-mono shadow-inner leading-relaxed"
+              className="flex-1 resize-none bg-[#100E1C] border border-[rgba(168,85,247,0.3)] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#F5F3FF] placeholder-[#77718B] focus:outline-none focus:ring-1 focus:ring-[#A855F7] font-mono shadow-inner leading-relaxed"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all disabled:opacity-50 border border-cyan-400/60 cursor-pointer shadow-lg shadow-cyan-950 shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] hover:from-[#C4B5FD] hover:to-[#A855F7] text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all disabled:opacity-50 border border-[#A855F7] cursor-pointer shadow-lg shrink-0"
             >
               <Send className="w-4 h-4" />
               <span>Send</span>
             </button>
           </form>
-          <div className="flex items-center justify-between text-[10px] text-slate-500 mt-2 px-1">
+          <div className="flex items-center justify-between text-[10px] text-[#77718B] mt-2 px-1">
             <span>
               Multi-turn conversation persisted locally • Engine: {MODEL_CONFIGS[selectedModel].label}
             </span>
-            <span className={input.length > 14000 ? 'text-amber-400 font-bold' : 'text-cyan-400/60'}>
+            <span className={input.length > 14000 ? 'text-[#FBBF24] font-bold' : 'text-[#AAA3BD]'}>
               {input.length > 14000
                 ? `${input.length}/16000 chars`
                 : 'Enter to send • Shift+Enter for newline'}

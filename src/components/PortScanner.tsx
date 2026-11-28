@@ -77,23 +77,23 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 font-mono">
-      <div className="w-full max-w-5xl bg-[#060e20] border-2 border-cyan-500/70 rounded-2xl shadow-2xl shadow-cyan-950/80 flex flex-col h-[740px] max-h-[92vh] overflow-hidden cyan-glow">
+      <div className="w-full max-w-5xl bg-[#171426] border-2 border-[rgba(168,85,247,0.7)] rounded-2xl shadow-2xl flex flex-col h-[740px] max-h-[92vh] overflow-hidden violet-border-glow">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-cyan-900/60 bg-[#081530]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(168,85,247,0.2)] bg-[#211B35]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-cyan-950 border border-cyan-500/80 flex items-center justify-center text-cyan-400 shadow-md shadow-cyan-500/20">
+            <div className="w-9 h-9 rounded-xl bg-[#100E1C] border border-[rgba(168,85,247,0.8)] flex items-center justify-center text-[#A855F7] shadow-md shadow-[#A855F7]/20">
               <Server className="w-5 h-5 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-sm sm:text-base text-white tracking-wide">
+                <span className="font-extrabold text-sm sm:text-base text-[#F5F3FF] tracking-wide">
                   AEGIS-SCAN // NETWORK PORT &amp; SERVICE VERSION DETECTOR
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700 font-bold uppercase">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#100E1C] text-[#C4B5FD] border border-[rgba(168,85,247,0.4)] font-bold uppercase">
                   NMAP v7.94 ENGINE
                 </span>
               </div>
-              <p className="text-[11px] text-cyan-300/70">
+              <p className="text-[11px] text-[#AAA3BD]">
                 Live Socket SYN/Connect Probes, Real Banner Grabbing &amp; CVE Vulnerability Intelligence
               </p>
             </div>
@@ -101,14 +101,14 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
 
           <button
             onClick={onClose}
-            className="text-cyan-400 hover:text-white p-1.5 rounded-xl hover:bg-cyan-950/80 transition-colors cursor-pointer border border-transparent hover:border-cyan-800"
+            className="text-[#AAA3BD] hover:text-[#F5F3FF] p-1.5 rounded-xl hover:bg-[#211B35] transition-colors cursor-pointer border border-transparent hover:border-[rgba(168,85,247,0.3)]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Target Input & Scanner Controls */}
-        <div className="p-4 sm:p-5 bg-[#071126] border-b border-cyan-900/60 space-y-3">
+        <div className="p-4 sm:p-5 bg-[#100E1C] border-b border-[rgba(168,85,247,0.2)] space-y-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -117,7 +117,7 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
             className="flex flex-col sm:flex-row gap-2.5"
           >
             <div className="relative flex-1">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-cyan-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A855F7]">
                 <Globe className="w-4 h-4" />
               </div>
               <input
@@ -126,23 +126,23 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="Enter IP address or host (e.g., 1.1.1.1, 8.8.8.8, scanme.nmap.org, or custom IP:port)..."
                 required
-                className="w-full pl-10 pr-3 py-2.5 bg-[#030816] border border-cyan-800/80 rounded-xl text-cyan-100 placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 font-mono"
+                className="w-full pl-10 pr-3 py-2.5 bg-[#090811] border border-[rgba(168,85,247,0.3)] rounded-xl text-[#F5F3FF] placeholder-[#77718B] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#A855F7] font-mono"
               />
             </div>
 
             <button
               type="submit"
               disabled={isScanning || !target.trim()}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-600 to-cyan-500 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-600/30 border border-cyan-400/60 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] hover:from-[#C4B5FD] hover:to-[#A855F7] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#A855F7]/30 border border-[#A855F7] cursor-pointer disabled:opacity-50"
             >
               {isScanning ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin text-cyan-200" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-white" />
                   <span>Probing Active Ports &amp; Banners...</span>
                 </>
               ) : (
                 <>
-                  <Search className="w-4 h-4 text-cyan-200" />
+                  <Search className="w-4 h-4 text-white" />
                   <span>Scan Target Ports</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
@@ -152,7 +152,7 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
 
           {/* Quick Target Presets */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-            <span className="text-cyan-300/80 font-bold">Quick Presets:</span>
+            <span className="text-[#AAA3BD] font-bold">Quick Presets:</span>
             {sampleTargets.map((item, idx) => (
               <button
                 key={idx}
@@ -163,8 +163,8 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
                 }}
                 className={`px-2.5 py-1 rounded-lg border text-xs transition-colors cursor-pointer ${
                   target === item.val
-                    ? 'bg-cyan-500/25 text-cyan-200 border-cyan-400 font-bold'
-                    : 'bg-[#0b1b3a] hover:bg-cyan-950/80 text-cyan-200 hover:text-white border-cyan-800/70'
+                    ? 'bg-[#211B35] text-[#C4B5FD] border-[#A855F7] font-bold'
+                    : 'bg-[#171426] hover:bg-[#211B35] text-[#AAA3BD] hover:text-[#F5F3FF] border-[rgba(168,85,247,0.2)]'
                 }`}
               >
                 {item.label}
@@ -177,16 +177,16 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           {/* Scanning Progress Animation */}
           {isScanning && (
-            <div className="text-center py-16 space-y-4 bg-[#081530]/60 rounded-2xl border border-cyan-900/60">
+            <div className="text-center py-16 space-y-4 bg-[#100E1C]/60 rounded-2xl border border-[rgba(168,85,247,0.2)]">
               <div className="relative inline-flex items-center justify-center">
-                <div className="w-16 h-16 rounded-full border-4 border-cyan-500/20 border-t-cyan-400 animate-spin"></div>
-                <Server className="w-6 h-6 text-cyan-300 absolute" />
+                <div className="w-16 h-16 rounded-full border-4 border-[rgba(168,85,247,0.2)] border-t-[#A855F7] animate-spin"></div>
+                <Server className="w-6 h-6 text-[#C4B5FD] absolute" />
               </div>
-              <div className="text-sm font-bold text-white tracking-wide">
+              <div className="text-sm font-bold text-[#F5F3FF] tracking-wide">
                 DISPATCHING TCP SYN &amp; BANNER INTERROGATION PACKETS
               </div>
-              <p className="text-xs text-cyan-300/70 max-w-md mx-auto">
-                Connecting to target <code className="text-cyan-200 bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-800 font-bold">{target}</code> to inspect active TCP sockets, read daemon headers, and detect service versions...
+              <p className="text-xs text-[#AAA3BD] max-w-md mx-auto">
+                Connecting to target <code className="text-[#C4B5FD] bg-[#171426] px-1.5 py-0.5 rounded border border-[rgba(168,85,247,0.3)] font-bold">{target}</code> to inspect active TCP sockets, read daemon headers, and detect service versions...
               </p>
             </div>
           )}
@@ -196,75 +196,75 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
             <div className="space-y-4 animate-in fade-in duration-200">
               {/* Summary Stats HUD */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-[#081530] border border-cyan-900/80 rounded-xl p-3">
-                  <div className="text-[10px] uppercase text-cyan-400 font-bold mb-0.5">
+                <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.2)] rounded-xl p-3">
+                  <div className="text-[10px] uppercase text-[#A855F7] font-bold mb-0.5">
                     Target Host / IP
                   </div>
-                  <div className="text-sm sm:text-base font-extrabold text-white truncate" title={scanResult.ip}>
+                  <div className="text-sm sm:text-base font-extrabold text-[#F5F3FF] truncate" title={scanResult.ip}>
                     {scanResult.ip}
                   </div>
                   {scanResult.hostname && scanResult.hostname !== scanResult.ip && (
-                    <div className="text-[10px] text-cyan-400/80 truncate">
+                    <div className="text-[10px] text-[#AAA3BD] truncate">
                       ({scanResult.hostname})
                     </div>
                   )}
                   {scanResult.state === 'UP' ? (
-                    <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 mt-1">
+                    <span className="text-[10px] text-[#34D399] font-bold flex items-center gap-1 mt-1">
                       <CheckCircle2 className="w-3 h-3 shrink-0" /> HOST IS UP ({scanResult.latencyMs}ms)
                     </span>
                   ) : (
-                    <span className="text-[10px] text-rose-400 font-bold flex items-center gap-1 mt-1">
+                    <span className="text-[10px] text-[#FB7185] font-bold flex items-center gap-1 mt-1">
                       <AlertTriangle className="w-3 h-3 shrink-0" /> HOST DOWN / FILTERED
                     </span>
                   )}
                 </div>
 
-                <div className="bg-[#081530] border border-cyan-900/80 rounded-xl p-3">
-                  <div className="text-[10px] uppercase text-cyan-400 font-bold mb-0.5">
+                <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.2)] rounded-xl p-3">
+                  <div className="text-[10px] uppercase text-[#A855F7] font-bold mb-0.5">
                     Open Ports Found
                   </div>
-                  <div className="text-2xl font-black text-cyan-300">
+                  <div className="text-2xl font-black text-[#C4B5FD]">
                     {scanResult.openPortsCount}
                   </div>
-                  <span className="text-[10px] text-cyan-400/80">
+                  <span className="text-[10px] text-[#AAA3BD]">
                     {scanResult.openPortsCount > 0 ? 'Live listening daemons' : 'No open services'}
                   </span>
                 </div>
 
-                <div className="bg-[#081530] border border-cyan-900/80 rounded-xl p-3">
-                  <div className="text-[10px] uppercase text-cyan-400 font-bold mb-0.5">
+                <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.2)] rounded-xl p-3">
+                  <div className="text-[10px] uppercase text-[#A855F7] font-bold mb-0.5">
                     Closed Ports (RST)
                   </div>
-                  <div className="text-2xl font-black text-slate-300">
+                  <div className="text-2xl font-black text-[#AAA3BD]">
                     {scanResult.closedPortsCount}
                   </div>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-[#77718B]">
                     RST reset responses
                   </span>
                 </div>
 
-                <div className="bg-[#081530] border border-cyan-900/80 rounded-xl p-3">
-                  <div className="text-[10px] uppercase text-cyan-400 font-bold mb-0.5">
+                <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.2)] rounded-xl p-3">
+                  <div className="text-[10px] uppercase text-[#A855F7] font-bold mb-0.5">
                     Total Ports Scanned
                   </div>
-                  <div className="text-2xl font-black text-blue-300">
+                  <div className="text-2xl font-black text-[#E879F9]">
                     {scanResult.totalPortsScanned}
                   </div>
-                  <span className="text-[10px] text-blue-400/80">
+                  <span className="text-[10px] text-[#AAA3BD]">
                     Top common standard ports
                   </span>
                 </div>
               </div>
 
               {/* View Switcher: Structured Table vs Raw Nmap Output */}
-              <div className="flex items-center justify-between pb-1 border-b border-cyan-900/40">
+              <div className="flex items-center justify-between pb-1 border-b border-[rgba(168,85,247,0.2)]">
                 <div className="flex space-x-2 text-xs">
                   <button
                     onClick={() => setViewMode('table')}
                     className={`px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
                       viewMode === 'table'
-                        ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50'
-                        : 'text-slate-400 hover:text-cyan-200'
+                        ? 'bg-[#211B35] text-[#C4B5FD] border border-[#A855F7]'
+                        : 'text-[#AAA3BD] hover:text-[#F5F3FF]'
                     }`}
                   >
                     Structured Service &amp; Version Table ({scanResult.ports.length})
@@ -273,8 +273,8 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
                     onClick={() => setViewMode('raw')}
                     className={`px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer ${
                       viewMode === 'raw'
-                        ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/50'
-                        : 'text-slate-400 hover:text-cyan-200'
+                        ? 'bg-[#211B35] text-[#C4B5FD] border border-[#A855F7]'
+                        : 'text-[#AAA3BD] hover:text-[#F5F3FF]'
                     }`}
                   >
                     Raw Nmap Terminal CLI Output
@@ -284,7 +284,7 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
                 {viewMode === 'raw' && (
                   <button
                     onClick={handleCopyRaw}
-                    className="flex items-center gap-1.5 text-xs text-cyan-300 hover:text-white px-2.5 py-1 rounded bg-cyan-950 border border-cyan-800 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs text-[#C4B5FD] hover:text-[#F5F3FF] px-2.5 py-1 rounded bg-[#211B35] border border-[rgba(168,85,247,0.3)] transition-colors cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copiedRaw ? 'Copied CLI Text!' : 'Copy Raw Output'}</span>
@@ -294,21 +294,21 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
 
               {/* View 1: Detailed Table */}
               {viewMode === 'table' && (
-                <div className="bg-[#081530] border border-cyan-900/80 rounded-xl overflow-hidden shadow-xl">
+                <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.2)] rounded-xl overflow-hidden shadow-xl">
                   {scanResult.ports.length === 0 ? (
                     <div className="text-center py-12 px-4 space-y-2">
-                      <ShieldCheck className="w-10 h-10 text-cyan-400 mx-auto" />
-                      <div className="text-sm font-bold text-white">
+                      <ShieldCheck className="w-10 h-10 text-[#A855F7] mx-auto" />
+                      <div className="text-sm font-bold text-[#F5F3FF]">
                         No Open Ports Detected on {scanResult.ip}
                       </div>
-                      <p className="text-xs text-slate-400 max-w-md mx-auto">
+                      <p className="text-xs text-[#AAA3BD] max-w-md mx-auto">
                         All scanned ports are closed or firewalled. The target dropped or rejected connection packets.
                       </p>
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs text-slate-200 font-mono">
-                        <thead className="bg-[#040c1e] text-cyan-400 uppercase text-[10px] tracking-wider border-b border-cyan-900/80">
+                      <table className="w-full text-left text-xs text-[#F5F3FF] font-mono">
+                        <thead className="bg-[#171426] text-[#A855F7] uppercase text-[10px] tracking-wider border-b border-[rgba(168,85,247,0.2)]">
                           <tr>
                             <th className="py-3 px-3.5">PORT / PROTO</th>
                             <th className="py-3 px-3.5">STATE</th>
@@ -317,42 +317,42 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
                             <th className="py-3 px-3.5">SECURITY / VULNERABILITY CONTEXT</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-cyan-950">
+                        <tbody className="divide-y divide-[rgba(168,85,247,0.1)]">
                           {scanResult.ports.map((p) => {
                             const isDatabasePort = [3306, 5432, 27017, 6379, 1433, 1521].includes(p.port);
                             const isCopied = copiedBannerPort === p.port;
                             return (
-                              <tr key={p.port} className="hover:bg-cyan-950/30 transition-colors">
-                                <td className="py-3 px-3.5 font-bold text-white whitespace-nowrap">
-                                  <span className="text-cyan-300 font-black text-sm">{p.port}</span>
-                                  <span className="text-slate-500">/{p.protocol}</span>
+                              <tr key={p.port} className="hover:bg-[#211B35]/40 transition-colors">
+                                <td className="py-3 px-3.5 font-bold text-[#F5F3FF] whitespace-nowrap">
+                                  <span className="text-[#C4B5FD] font-black text-sm">{p.port}</span>
+                                  <span className="text-[#77718B]">/{p.protocol}</span>
                                 </td>
                                 <td className="py-3 px-3.5">
-                                  <span className="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-[10px] font-bold inline-flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                  <span className="px-2 py-0.5 rounded-full bg-[#34D399]/10 text-[#34D399] border border-[#34D399]/40 text-[10px] font-bold inline-flex items-center gap-1">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse"></span>
                                     {p.state}
                                   </span>
                                 </td>
-                                <td className="py-3 px-3.5 font-bold text-cyan-200 whitespace-nowrap uppercase">
+                                <td className="py-3 px-3.5 font-bold text-[#C4B5FD] whitespace-nowrap uppercase">
                                   {p.service}
                                 </td>
                                 <td className="py-3 px-3.5">
-                                  <div className="font-bold text-slate-100 flex items-center gap-1.5">
+                                  <div className="font-bold text-[#F5F3FF] flex items-center gap-1.5">
                                     <span>{p.version}</span>
                                   </div>
                                   {p.banner && (
                                     <div className="flex items-center gap-2 mt-1">
-                                      <code className="text-[10px] text-cyan-300/80 bg-[#030816] px-2 py-0.5 rounded border border-cyan-950 truncate max-w-sm">
+                                      <code className="text-[10px] text-[#C4B5FD]/80 bg-[#171426] px-2 py-0.5 rounded border border-[rgba(168,85,247,0.2)] truncate max-w-sm">
                                         {p.banner}
                                       </code>
                                       <button
                                         type="button"
                                         onClick={() => handleCopyBanner(p.port, p.banner)}
-                                        className="text-cyan-500 hover:text-cyan-200 p-1 rounded hover:bg-cyan-950 transition-colors"
+                                        className="text-[#A855F7] hover:text-[#C4B5FD] p-1 rounded hover:bg-[#211B35] transition-colors"
                                         title="Copy banner"
                                       >
                                         {isCopied ? (
-                                          <Check className="w-3 h-3 text-emerald-400" />
+                                          <Check className="w-3 h-3 text-[#34D399]" />
                                         ) : (
                                           <Copy className="w-3 h-3" />
                                         )}
@@ -362,18 +362,18 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
                                 </td>
                                 <td className="py-3 px-3.5 text-[11px]">
                                   {p.vulnerabilityHint ? (
-                                    <div className="flex items-start gap-1.5 text-amber-300">
-                                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-400 mt-0.5" />
+                                    <div className="flex items-start gap-1.5 text-[#FBBF24]">
+                                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-[#FBBF24] mt-0.5" />
                                       <span>{p.vulnerabilityHint}</span>
                                     </div>
                                   ) : isDatabasePort ? (
-                                    <div className="flex items-start gap-1.5 text-rose-300">
-                                      <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-rose-400 mt-0.5" />
+                                    <div className="flex items-start gap-1.5 text-[#FB7185]">
+                                      <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-[#FB7185] mt-0.5" />
                                       <span>Database listener exposed directly to external networks. Verify SQL injection defense.</span>
                                     </div>
                                   ) : (
-                                    <span className="text-slate-400 flex items-center gap-1">
-                                      <Info className="w-3 h-3 text-slate-500" /> Standard operational service
+                                    <span className="text-[#AAA3BD] flex items-center gap-1">
+                                      <Info className="w-3 h-3 text-[#77718B]" /> Standard operational service
                                     </span>
                                   )}
                                 </td>
@@ -389,7 +389,7 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
 
               {/* View 2: Raw Nmap Output */}
               {viewMode === 'raw' && (
-                <div className="bg-[#030712] border border-cyan-900 rounded-xl p-4 overflow-x-auto text-xs text-cyan-200 font-mono leading-relaxed whitespace-pre shadow-inner">
+                <div className="bg-[#090811] border border-[rgba(168,85,247,0.3)] rounded-xl p-4 overflow-x-auto text-xs text-[#C4B5FD] font-mono leading-relaxed whitespace-pre shadow-inner">
                   {scanResult.rawNmapOutput}
                 </div>
               )}
@@ -398,12 +398,12 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
 
           {/* Empty State before scan */}
           {!isScanning && !scanResult && (
-            <div className="text-center py-16 text-cyan-300/60 space-y-3">
-              <Server className="w-12 h-12 mx-auto text-cyan-500/50" />
-              <div className="text-base font-bold text-slate-200">
+            <div className="text-center py-16 text-[#AAA3BD] space-y-3">
+              <Server className="w-12 h-12 mx-auto text-[#A855F7]/50" />
+              <div className="text-base font-bold text-[#F5F3FF]">
                 Ready to probe network target
               </div>
-              <p className="text-xs text-slate-400 max-w-md mx-auto">
+              <p className="text-xs text-[#AAA3BD] max-w-md mx-auto">
                 Type an IP address or domain name (e.g. <code>scanme.nmap.org</code>, <code>1.1.1.1</code>, <code>8.8.8.8</code>, or custom target IP) to perform live active socket discovery, banner grabbing, and exact service version identification.
               </p>
             </div>
@@ -411,11 +411,11 @@ export const PortScanner: React.FC<PortScannerProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 bg-[#050c1c] border-t border-cyan-900/60 flex items-center justify-between text-xs text-cyan-400/80">
+        <div className="px-5 py-3 bg-[#100E1C] border-t border-[rgba(168,85,247,0.2)] flex items-center justify-between text-xs text-[#AAA3BD]">
           <span>AegisSQL Network Intelligence Layer • Socket SYN/Connect Probing</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 text-cyan-200 text-xs font-bold border border-cyan-800 transition-colors cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-[#211B35] hover:bg-[#2b2346] text-[#C4B5FD] text-xs font-bold border border-[rgba(168,85,247,0.4)] transition-colors cursor-pointer"
           >
             Close Scanner
           </button>

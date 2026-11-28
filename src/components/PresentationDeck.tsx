@@ -217,7 +217,7 @@ const sql = "SELECT * FROM users WHERE user = '" + input + "' AND pass = '" + pa
       },
       {
         heading: "Tailwind CSS v4 (@tailwindcss/vite)",
-        description: "High-performance styling engine enabling the custom Navy + Cyan cyber matrix grid, glow shadows, and tactical HUD themes.",
+        description: "High-performance styling engine enabling the custom Obsidian Neon Violet & Magenta aesthetic, glow shadows, and tactical HUD themes.",
       },
       {
         heading: "Node.js 'net' Socket Engine",
@@ -225,7 +225,7 @@ const sql = "SELECT * FROM users WHERE user = '" + input + "' AND pass = '" + pa
       },
     ],
     speakerNotes:
-      "Every package in package.json was chosen with precision. @google/genai provides the intelligence layer; Express provides the server; React 19 handles the reactive user interface; Tailwind CSS v4 powers our dark Navy + Cyan cyber aesthetic; and Node's net module runs the Nmap port scanner.",
+      "Every package in package.json was chosen with precision. @google/genai provides the intelligence layer; Express provides the server; React 19 handles the reactive user interface; Tailwind CSS v4 powers our dark Obsidian Neon Violet & Magenta aesthetic; and Node's net module runs the Nmap port scanner.",
   },
   {
     id: 8,
@@ -295,7 +295,7 @@ const sql = "SELECT * FROM users WHERE user = '" + input + "' AND pass = '" + pa
       },
       {
         heading: "Comprehensive Security Intelligence",
-        description: "Combines authentication guarding, network port scanning, and generative AI advisory into a unified Navy + Cyan command center.",
+        description: "Combines authentication guarding, network port scanning, and generative AI advisory into a unified Obsidian Neon Violet & Magenta command center.",
       },
     ],
     speakerNotes:
@@ -337,18 +337,18 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200 font-mono">
-      <div className="w-full max-w-5xl bg-[#061024] border-2 border-cyan-500/80 rounded-2xl shadow-2xl shadow-cyan-950/90 flex flex-col h-[750px] max-h-[95vh] overflow-hidden cyan-glow">
+      <div className="w-full max-w-5xl bg-[#171426] border-2 border-[rgba(168,85,247,0.7)] rounded-2xl shadow-2xl flex flex-col h-[750px] max-h-[95vh] overflow-hidden violet-border-glow">
         {/* Top Slide Control Bar */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-cyan-900/80 bg-[#081735]">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[rgba(168,85,247,0.2)] bg-[#211B35]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-500/80 flex items-center justify-center text-cyan-300">
-              <Presentation className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-lg bg-[#100E1C] border border-[rgba(168,85,247,0.8)] flex items-center justify-center text-[#C4B5FD]">
+              <Presentation className="w-4 h-4 text-[#A855F7]" />
             </div>
             <div>
-              <span className="font-extrabold text-sm text-white tracking-wide">
+              <span className="font-extrabold text-sm text-[#F5F3FF] tracking-wide">
                 PROJECT PRESENTATION // PPT DECK
               </span>
-              <p className="text-[10px] text-cyan-300/70">
+              <p className="text-[10px] text-[#AAA3BD]">
                 Slide {currentSlideIndex + 1} of {SLIDES_DATA.length} • {slide.badge}
               </p>
             </div>
@@ -359,15 +359,15 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
               onClick={() => setShowNotes(!showNotes)}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                 showNotes
-                  ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/60'
-                  : 'bg-[#030816] text-slate-400 border-cyan-900'
+                  ? 'bg-[#211B35] text-[#C4B5FD] border-[rgba(168,85,247,0.6)]'
+                  : 'bg-[#100E1C] text-[#AAA3BD] border-[rgba(168,85,247,0.2)]'
               }`}
             >
               {showNotes ? 'Hide Speaker Notes' : 'Show Speaker Notes'}
             </button>
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-cyan-950 transition-colors cursor-pointer"
+              className="text-[#AAA3BD] hover:text-[#F5F3FF] p-1 rounded-lg hover:bg-[#211B35] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -375,16 +375,16 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
         </div>
 
         {/* Main Slide Presentation Body */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 bg-gradient-to-b from-[#061024] to-[#030816]">
+        <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 bg-[#090811]">
           {/* Slide Header */}
-          <div className="border-b border-cyan-900/60 pb-4">
-            <span className="text-[11px] font-extrabold uppercase tracking-widest text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded border border-cyan-800">
+          <div className="border-b border-[rgba(168,85,247,0.2)] pb-4">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#A855F7] bg-[#211B35] px-2.5 py-1 rounded border border-[rgba(168,85,247,0.3)]">
               {slide.badge}
             </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-white mt-2 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#F5F3FF] mt-2 tracking-tight">
               {slide.title}
             </h1>
-            <p className="text-sm text-cyan-200/80 mt-1 font-sans">
+            <p className="text-sm text-[#AAA3BD] mt-1 font-sans">
               {slide.subtitle}
             </p>
           </div>
@@ -394,19 +394,19 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
             {slide.points.map((pt, idx) => (
               <div
                 key={idx}
-                className="bg-[#081735]/80 border border-cyan-900/80 rounded-xl p-4 space-y-1.5 hover:border-cyan-500/60 transition-colors"
+                className="bg-[#100E1C] border border-[rgba(168,85,247,0.2)] rounded-xl p-4 space-y-1.5 hover:border-[rgba(168,85,247,0.6)] transition-colors"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-cyan-400" />
-                  <h3 className="text-xs sm:text-sm font-bold text-white">
+                  <div className="w-2 h-2 rounded-full bg-[#A855F7]" />
+                  <h3 className="text-xs sm:text-sm font-bold text-[#F5F3FF]">
                     {pt.heading}
                   </h3>
                 </div>
-                <p className="text-xs text-slate-300 font-sans leading-relaxed pl-4">
+                <p className="text-xs text-[#AAA3BD] font-sans leading-relaxed pl-4">
                   {pt.description}
                 </p>
                 {pt.highlight && (
-                  <div className="text-[10px] text-cyan-300 font-bold pl-4">
+                  <div className="text-[10px] text-[#C4B5FD] font-bold pl-4">
                     ⚡ {pt.highlight}
                   </div>
                 )}
@@ -416,8 +416,8 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
 
           {/* Optional Code Snippet */}
           {slide.codeSnippet && (
-            <div className="bg-[#020612] border border-cyan-900 rounded-xl p-3.5 text-xs text-cyan-200 font-mono overflow-x-auto leading-relaxed shadow-inner">
-              <div className="text-[10px] text-slate-500 uppercase mb-1 font-bold">
+            <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.3)] rounded-xl p-3.5 text-xs text-[#C4B5FD] font-mono overflow-x-auto leading-relaxed shadow-inner">
+              <div className="text-[10px] text-[#77718B] uppercase mb-1 font-bold">
                 [CODE EXAMPLE]
               </div>
               <pre>{slide.codeSnippet}</pre>
@@ -426,20 +426,20 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
 
           {/* Optional Process Diagram */}
           {slide.diagramItems && (
-            <div className="bg-[#081735]/40 border border-cyan-900/60 rounded-xl p-4">
-              <div className="text-[11px] font-bold text-cyan-400 uppercase mb-3">
+            <div className="bg-[#100E1C]/60 border border-[rgba(168,85,247,0.2)] rounded-xl p-4">
+              <div className="text-[11px] font-bold text-[#A855F7] uppercase mb-3">
                 {slide.diagramTitle || 'Execution Steps:'}
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {slide.diagramItems.map((item, i) => (
-                  <div key={i} className="bg-[#030816] p-3 rounded-lg border border-cyan-950">
-                    <div className="text-xs font-bold text-cyan-400 mb-1">
+                  <div key={i} className="bg-[#100E1C] p-3 rounded-lg border border-[rgba(168,85,247,0.2)]">
+                    <div className="text-xs font-bold text-[#A855F7] mb-1">
                       {item.step}
                     </div>
-                    <div className="text-xs font-bold text-white truncate">
+                    <div className="text-xs font-bold text-[#F5F3FF] truncate">
                       {item.label}
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1 font-sans leading-snug">
+                    <p className="text-[11px] text-[#AAA3BD] mt-1 font-sans leading-snug">
                       {item.desc}
                     </p>
                   </div>
@@ -450,18 +450,18 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
 
           {/* Speaker Notes Box (Collapsible) */}
           {showNotes && (
-            <div className="bg-[#030712] border border-cyan-950 rounded-xl p-4 text-xs font-sans text-slate-300 relative">
-              <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-cyan-950 text-cyan-400 font-mono text-[10px] font-bold">
+            <div className="bg-[#100E1C] border border-[rgba(168,85,247,0.3)] rounded-xl p-4 text-xs font-sans text-[#AAA3BD] relative">
+              <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[rgba(168,85,247,0.2)] text-[#A855F7] font-mono text-[10px] font-bold">
                 <span>🎤 SPEAKER SCRIPT / PRESENTATION NOTES:</span>
                 <button
                   onClick={handleCopyNotes}
-                  className="text-slate-400 hover:text-cyan-200 flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-[#AAA3BD] hover:text-[#C4B5FD] flex items-center gap-1 cursor-pointer transition-colors"
                 >
-                  {copiedNote ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copiedNote ? <Check className="w-3 h-3 text-[#34D399]" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedNote ? 'Copied' : 'Copy Script'}</span>
                 </button>
               </div>
-              <p className="leading-relaxed italic text-slate-300">
+              <p className="leading-relaxed italic text-[#AAA3BD]">
                 "{slide.speakerNotes}"
               </p>
             </div>
@@ -469,11 +469,11 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
         </div>
 
         {/* Bottom Slide Navigation Bar */}
-        <div className="px-5 py-3 bg-[#050c1a] border-t border-cyan-900/80 flex items-center justify-between text-xs font-mono">
+        <div className="px-5 py-3 bg-[#100E1C] border-t border-[rgba(168,85,247,0.2)] flex items-center justify-between text-xs font-mono">
           <button
             onClick={handlePrev}
             disabled={currentSlideIndex === 0}
-            className="px-4 py-2 rounded-xl bg-[#081735] hover:bg-cyan-950 text-cyan-200 border border-cyan-800 flex items-center gap-1.5 transition-colors disabled:opacity-40 cursor-pointer font-bold"
+            className="px-4 py-2 rounded-xl bg-[#211B35] hover:bg-[#2b2346] text-[#C4B5FD] border border-[rgba(168,85,247,0.4)] flex items-center gap-1.5 transition-colors disabled:opacity-40 cursor-pointer font-bold"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Previous Slide</span>
@@ -487,8 +487,8 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
                 onClick={() => setCurrentSlideIndex(idx)}
                 className={`w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${
                   currentSlideIndex === idx
-                    ? 'bg-cyan-400 w-6'
-                    : 'bg-cyan-950 hover:bg-cyan-700'
+                    ? 'bg-[#A855F7] w-6'
+                    : 'bg-[#100E1C] hover:bg-[#211B35]'
                 }`}
                 title={`Jump to Slide ${idx + 1}`}
               />
@@ -498,7 +498,7 @@ export const PresentationDeck: React.FC<PresentationDeckProps> = ({ isOpen, onCl
           <button
             onClick={handleNext}
             disabled={currentSlideIndex === SLIDES_DATA.length - 1}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 text-white border border-cyan-400/60 flex items-center gap-1.5 transition-colors disabled:opacity-40 cursor-pointer font-bold shadow-md shadow-cyan-600/25"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7C3AED] hover:from-[#C4B5FD] hover:to-[#A855F7] text-white border border-[#A855F7] flex items-center gap-1.5 transition-colors disabled:opacity-40 cursor-pointer font-bold shadow-md shadow-[#A855F7]/30"
           >
             <span>Next Slide</span>
             <ChevronRight className="w-4 h-4" />
