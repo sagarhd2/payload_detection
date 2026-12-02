@@ -295,14 +295,14 @@ export default function App() {
         }}
       />
 
-      {/* Navy + Cyan Footer */}
-      <footer className="border-t border-cyan-950 bg-[#020614]/90 py-4 px-6 text-center text-xs text-cyan-400/70 font-mono">
+      {/* Obsidian Footer */}
+      <footer className="border-t border-[rgba(168,85,247,0.2)] bg-obsidian-sec py-4 px-6 text-center text-xs text-lavender-light font-mono">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            AEGIS-SQL // NAVY+CYAN ADAPTIVE DEFENSE MATRIX • SENSORS SYNCHRONIZED
+            <span className="w-2 h-2 rounded-full bg-[#A855F7] animate-pulse"></span>
+            AEGIS-SQL // OBSIDIAN VIOLET ADAPTIVE DEFENSE MATRIX • SENSORS SYNCHRONIZED
           </span>
-          <span className="text-slate-500">
+          <span className="text-[#AAA3BD]">
             NVD CVE EXPLOIT STREAM • NMAP PORT RECON • PORT 3000
           </span>
         </div>

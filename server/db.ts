@@ -25,7 +25,6 @@ class AgentDatabase {
     const incidents = sqliteDb.getIncidentLogs(1000);
     const threatsBlocked = incidents.length;
 
-    // Next scheduled training: 24h after last run or 24h from now
     const lastTrainedDate = latestRun ? new Date(latestRun.timestamp) : new Date(Date.now() - 4 * 60 * 60 * 1000);
     const nextScheduled = new Date(lastTrainedDate.getTime() + 24 * 60 * 60 * 1000).toISOString();
 
@@ -94,18 +93,39 @@ class AgentDatabase {
   }
 
   public getThreatFeeds(): ThreatFeedItem[] {
-    const records = sqliteDb.getThreatRecords(50);
-    return records.map((r) => ({
-      id: r.id,
-      cveId: r.cve_id,
-      source: r.source,
-      timestamp: r.collected_at,
-      targetSoftware: r.title.slice(0, 60),
-      severity: (r.severity as any) || 'HIGH',
-      payloadSample: r.raw_data ? (JSON.parse(r.raw_data)?.action || r.raw_data.slice(0, 80)) : r.title,
-      description: r.description,
-      defenseStatus: r.validation_status === 'VALIDATED_EXPLOITED' ? 'INGESTED_AND_TRAINED' : 'INGESTED',
-    }));
+    const records = sqliteDb.getThreatRecords(100);
+    return records.map((r) => {
+      let payloadData: any = {};
+      try {
+        payloadData = r.raw_data ? JSON.parse(r.raw_data) : {};
+      } catch {
+        payloadData = {};
+      }
+      return {
+        id: r.id,
+        cveId: r.cve_id,
+        source: r.source,
+        timestamp: r.collected_at,
+        targetSoftware: payloadData.affectedSoftware || r.title,
+        affectedSoftware: payloadData.affectedSoftware || 'Enterprise Web Component',
+        affectedVersions: payloadData.affectedVersions || 'All prior versions',
+        cvssScore: payloadData.cvssScore || (r.severity === 'CRITICAL' ? 9.8 : 8.5),
+        severity: (r.severity as any) || 'HIGH',
+        payloadSample: payloadData.payloadSample || 'No verified payload available',
+        description: r.description,
+        defenseStatus: r.validation_status,
+        publishedDate: r.published_date || r.collected_at,
+        lastModifiedDate: payloadData.lastModifiedDate || r.collected_at,
+        attackCategory: payloadData.attackCategory || r.category || 'SQL Injection',
+        inputLocation: payloadData.inputLocation || 'HTTP Request Parameter',
+        attackTechnique: payloadData.attackTechnique || 'Unvalidated input injection',
+        expectedImpact: payloadData.expectedImpact || 'Unauthorized data access',
+        detectionSignature: payloadData.detectionSignature || '\\b(?:SELECT|UNION|OR)\\b',
+        payloadSourceUrl: payloadData.payloadSourceUrl || 'https://nvd.nist.gov',
+        explanation: payloadData.explanation || r.description,
+        recommendedDefense: payloadData.recommendedDefense || 'Use parameterized prepared statements.',
+      };
+    });
   }
 
   public addIncident(incident: IncidentLog): void {

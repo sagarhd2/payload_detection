@@ -16,6 +16,7 @@ export interface SQLiWarning {
 
 export interface LoginResult {
   success: boolean;
+  blocked?: boolean;
   message: string;
   user?: {
     username: string;
@@ -52,10 +53,23 @@ export interface ThreatFeedItem {
   source: string;
   timestamp: string;
   targetSoftware: string;
+  affectedSoftware: string;
+  affectedVersions: string;
+  cvssScore: number;
   severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'INFO';
   payloadSample: string;
   description: string;
-  defenseStatus: 'INGESTED_AND_TRAINED' | 'INGESTED' | 'PENDING' | 'PROTECTED';
+  defenseStatus: string;
+  publishedDate: string;
+  lastModifiedDate: string;
+  attackCategory: string;
+  inputLocation: string;
+  attackTechnique: string;
+  expectedImpact: string;
+  detectionSignature: string;
+  payloadSourceUrl: string;
+  explanation: string;
+  recommendedDefense: string;
 }
 
 export interface IncidentLog {

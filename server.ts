@@ -5,7 +5,7 @@ import dotenv from 'dotenv';
 import { db } from './server/db';
 import { detectSQLInjection } from './server/detector';
 import { initAutonomousTrainingScheduler } from './server/trainingAgent';
-import { IncidentLog } from './src/types';
+import { IncidentLog, SQLiWarning } from './src/types';
 
 dotenv.config({ override: true });
 
@@ -45,10 +45,27 @@ app.post('/api/auth/login', async (req, res) => {
     const { username = '', password = '' } = req.body;
     const ipAddress = req.ip || req.socket.remoteAddress || '198.51.100.27';
 
-    // Step 1: Pass credentials to the SQL Injection Detector Agent
-    const warning = await detectSQLInjection(username, password);
+    if (!username.trim() && !password.trim()) {
+      return res.status(200).json({
+        success: false,
+        blocked: false,
+        message: 'Please enter a username and password.',
+      });
+    }
 
-    // If SQL Injection is detected, BLOCK and WARN the user!
+    // Step 1: Pass credentials to the SQL Injection Detector Agent (Fail-Closed)
+    let warning: SQLiWarning | null = null;
+    try {
+      warning = await detectSQLInjection(username, password);
+    } catch (err: any) {
+      return res.status(200).json({
+        success: false,
+        blocked: true,
+        message: 'SECURITY ERROR: Security analysis engine failure. Request blocked (Fail-Closed).',
+      });
+    }
+
+    // Step 2: SCENARIO 2: SQL INJECTION ALERT
     if (warning) {
       const incident: IncidentLog = {
         id: `inc-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -72,17 +89,18 @@ app.post('/api/auth/login', async (req, res) => {
       });
     }
 
-    // Otherwise, credentials are safe from SQL injection
+    // Step 3: SCENARIO 1: ACCESS GRANTED (Academic Demo Mode: Accept non-empty normal inputs)
     db.recordSafeCheck();
 
-    // Standard credential validation (allows demo credentials or benign logins)
+    const cleanUser = username.trim() || 'demo_analyst';
+
     return res.status(200).json({
       success: true,
       blocked: false,
-      message: 'Authentication successful! Normal credentials verified with zero SQLi threats detected.',
+      message: 'No SQL injection indicators detected. Input passed security inspection.',
       user: {
-        username: username || 'authorized_user',
-        role: 'Verified Analyst',
+        username: cleanUser,
+        role: 'Verified Demo Analyst (Academic Mode)',
         lastLogin: new Date().toLocaleString(),
       },
     });
@@ -90,7 +108,8 @@ app.post('/api/auth/login', async (req, res) => {
     console.error('Login error:', error);
     return res.status(500).json({
       success: false,
-      error: 'Internal authentication server error',
+      blocked: true,
+      message: 'Internal authentication server error (Fail-Closed).',
     });
   }
 });
